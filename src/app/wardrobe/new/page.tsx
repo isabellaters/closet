@@ -1,4 +1,5 @@
 import { createWardrobeItem } from "./actions";
+import ImageUpload from "./ImageUpload";
 
 export default function NewWardrobeItemPage() {
   return (
@@ -30,6 +31,8 @@ export default function NewWardrobeItemPage() {
             className="mt-1 w-full rounded-lg border px-3 py-2"
           />
         </div>
+
+        <ImageUpload />
 
         <button
           type="submit"
