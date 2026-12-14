@@ -25,10 +25,11 @@ export async function createWardrobeItem(formData: FormData) {
       "image/jpeg",
       "image/png",
       "image/webp",
+      "image/avif",
     ];
 
     if (!allowedTypes.includes(image.type)) {
-      throw new Error("Only JPEG, PNG and WebP images are allowed");
+      throw new Error("Only JPEG, PNG, WebP and AVIF images are allowed");
     }
 
     if (image.size > 750 * 1024) {

@@ -47,7 +47,7 @@ export default function ImageUpload() {
         id="image"
         name="image"
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp,image/avif"
         onChange={handleImageChange}
         className="block w-full rounded-lg border p-2"
       />
