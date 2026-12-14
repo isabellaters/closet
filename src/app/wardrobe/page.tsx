@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function WardrobePage() {
    const items = await db.orm.public.WardrobeItem
-    .select("id", "name", "category")
+    .select("id", "name", "category", "imageUrl")
     .all();
 
   return (
@@ -33,6 +33,16 @@ export default async function WardrobePage() {
               key={item.id}
               className="rounded-xl border p-5"
             >
+              {item.imageUrl && (
+                <div className="mb-3 overflow-hidden rounded-lg">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/api/wardrobe/${item.id}/image`}
+                    alt={item.name}
+                    className="h-48 w-full object-contain"
+                  />
+                </div>
+              )}
               <h2 className="text-lg font-semibold">
                 {item.name}
               </h2>
