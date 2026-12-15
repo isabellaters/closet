@@ -11,6 +11,13 @@ export async function updateWardrobeItem(
   const name = formData.get("name");
   const category = formData.get("category");
   const image = formData.get("image");
+  const removeImage = formData.get("removeImage") === "true";
+
+  if (removeImage && image instanceof File && image.size > 0) {
+    throw new Error(
+      "Please choose either to replace or remove the photograph."
+    );
+  }
 
   if (typeof name !== "string" || name.trim() === "") {
     throw new Error("Item name is required");
@@ -55,7 +62,7 @@ export async function updateWardrobeItem(
   }
 
   const oldImageUrl = item.imageUrl;
-  let newImageUrl = oldImageUrl;
+  let newImageUrl = removeImage ? null : oldImageUrl;
 
   if (image instanceof File && image.size > 0) {
   const blob = await put(

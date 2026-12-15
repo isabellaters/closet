@@ -90,6 +90,19 @@ export default async function EditWardrobeItemPage({
 
         <ImageUpload />
 
+        {/* If the item has an existing image, provide an option to remove it */}
+        
+        {item.imageUrl && (
+        <label className="flex items-center gap-2 text-sm">
+            <input
+            type="checkbox"
+            name="removeImage"
+            value="true"
+            />
+            Remove existing photograph
+        </label>
+        )}
+
         <div className="flex items-center gap-4">
           <button
             type="submit"
