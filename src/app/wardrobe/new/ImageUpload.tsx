@@ -49,7 +49,11 @@ export default function ImageUpload() {
         type="file"
         accept="image/jpeg,image/png,image/webp,image/avif"
         onChange={handleImageChange}
-        className="block w-full rounded-lg border p-2"
+        className="block w-full rounded-lg border p-2 text-sm
+            file:mr-4 file:rounded-md file:border-0
+            file:bg-black file:px-4 file:py-2
+            file:font-medium file:text-white
+            file:cursor-pointer hover:file:bg-gray-700"
       />
 
       {previewUrl && (
