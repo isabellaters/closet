@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/prisma/db";
 import { updateWardrobeItem } from "./actions";
+import ImageUpload from "../../new/ImageUpload";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function EditWardrobeItemPage({
   const saveItem = updateWardrobeItem.bind(null, itemId);
 
   const items = await db.orm.public.WardrobeItem
-    .select("id", "name", "category")
+    .select("id", "name", "category", "imageUrl")
     .where({ id: itemId })
     .all();
 
@@ -38,6 +39,17 @@ export default async function EditWardrobeItemPage({
       <h1 className="text-2xl font-semibold">
         Edit Wardrobe Item
       </h1>
+
+    {item.imageUrl && (
+      <div className="mt-6 overflow-hidden rounded-xl border">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/api/wardrobe/${item.id}/image`}
+          alt={item.name}
+          className="h-64 w-full object-contain"
+        />
+      </div>
+    )}
 
       <form action={saveItem} className="mt-6 space-y-4">
         <div>
@@ -75,6 +87,21 @@ export default async function EditWardrobeItemPage({
             className="mt-1 w-full rounded-lg border px-3 py-2"
           />
         </div>
+
+        <ImageUpload />
+
+        {/* If the item has an existing image, provide an option to remove it */}
+        
+        {item.imageUrl && (
+        <label className="flex items-center gap-2 text-sm">
+            <input
+            type="checkbox"
+            name="removeImage"
+            value="true"
+            />
+            Remove existing photograph
+        </label>
+        )}
 
         <div className="flex items-center gap-4">
           <button
