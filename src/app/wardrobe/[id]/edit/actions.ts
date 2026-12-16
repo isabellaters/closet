@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { db } from "@/prisma/db";
 import { put, del } from "@vercel/blob";
+import { validateImage } from "@/lib/image-validation";
 
 export async function updateWardrobeItem(
   itemId: number,
@@ -32,22 +33,7 @@ export async function updateWardrobeItem(
   }
 
   if (image instanceof File && image.size > 0) {
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "image/avif",
-  ];
-
-    if (!allowedTypes.includes(image.type)) {
-      throw new Error(
-        "Only JPEG, PNG, WebP and AVIF images are allowed"
-      );
-    }
-
-    if (image.size > 750 * 1024) {
-      throw new Error("Image must be smaller than 750 KB");
-    }
+    validateImage(image);
   }
 
   const items = await db.orm.public.WardrobeItem
